@@ -1,0 +1,244 @@
+/* Tone UI · 晴晴对话态 */
+#chat {
+  flex: 0 1 clamp(316px, 43dvh, 430px);
+  min-height: 292px;
+  background: #f7f7f5;
+  border-bottom: 1px solid var(--line);
+}
+.chat-focus #chat {
+  flex-basis: 64%;
+}
+.chat-top {
+  padding: 0 16px;
+  height: 104px;
+  justify-content: flex-start;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.chat-top b {
+  font-size: 15px;
+}
+.chat-top label {
+  margin-left: auto;
+  display: flex;
+}
+.cat {
+  display: block;
+  width: 104px;
+  height: 104px;
+  padding: 0;
+  border: none;
+  background: none;
+  position: relative;
+  flex: none;
+}
+.cat img,
+.cat video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.16s var(--out);
+}
+.cat video {
+  opacity: 0;
+}
+.cat.busy:after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid var(--primary-2);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+.thread {
+  min-height: 48px;
+  gap: 8px;
+  padding: 6px 15px;
+  overscroll-behavior: contain;
+}
+.thread > * {
+  flex-shrink: 0;
+}
+.dock {
+  padding: 6px 14px 8px;
+  background: none;
+}
+.suggest {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin-bottom: 6px;
+}
+.suggest button {
+  white-space: nowrap;
+  padding: 5px 9px;
+}
+.og-composer {
+  border-radius: 16px;
+  display: block;
+  padding: 8px 10px 6px;
+}
+.og-composer:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px #00a58b17;
+}
+.og-composer #draft {
+  display: block;
+  padding: 0;
+  width: 100%;
+  box-shadow: none;
+  font-size: 12px;
+}
+.og-composer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.og-composer-bar .mic {
+  height: 30px;
+  width: 30px;
+}
+.send {
+  height: 28px;
+}
+#chatState {
+  margin: 4px 0 0;
+}
+.jc-trace-head {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+  color: #506866;
+  font-size: 11px;
+}
+.jc-trace-head:after {
+  content: "›";
+  transform: rotate(90deg);
+}
+.jc-trace[open] summary:after {
+  transform: rotate(-90deg);
+}
+.grok-orb {display:block;flex:none;width:20px;height:20px}
+.jc-trace.live time{color:#737978;font-size:11px;font-variant-numeric:tabular-nums}
+.jc-trace.live .jc-trace-txt {background:linear-gradient(100deg,#47524f 32%,#9ca6a1 50%,#47524f 68%) 120% 0/280% 100%;background-clip:text;color:transparent;animation:tool-glint 2.1s linear infinite}
+@keyframes tool-glint {to{background-position:-40% 0}}
+@media(prefers-reduced-motion:reduce){.jc-trace.live .jc-trace-txt{animation:none;background:none;color:#414947}}
+.source-badges {
+  display: flex;
+  gap: 6px;
+}
+.source-badges button {
+  border: none;
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  background: #e7f5f0;
+  color: #236655;
+}
+#layerBar[hidden],
+.modal:not([open]) {
+  display: none !important;
+}
+.modal[open] {
+  margin: auto;
+}
+.sb-top {
+  height: 42px;
+}
+.panel-scroll {
+  min-height: 65px;
+}
+.sb-nav {
+  padding-bottom: 6px;
+}
+.shell.is-mini #chat {
+  visibility: hidden;
+}
+.sec-h {
+  white-space: nowrap;
+}
+.appbar-r .btn {
+  line-height: 1.5;
+}
+.tabs-r:not(:empty) {
+  min-height: 52px;
+}
+.tv-badge {
+  font-weight: 500;
+}
+#seatBar {
+  font-size: 12px;
+}
+#seatBar .btn,
+#seatList {
+  font-size: 11px;
+}
+.shell #seatHud {
+  bottom: 52px;
+}
+@media (max-width: 1000px) {
+  #clockLabel {
+    display: none;
+  }
+  .steps {
+    min-width: 0;
+    flex: 0 0 100%;
+  }
+  .steps .line {
+    flex: 0 1 34px;
+  }
+  .appbar {
+    min-width: 0;
+  }
+  .appbar-r {
+    min-width: 0;
+  }
+  .chat-top {
+    height: 94px;
+  }
+  #chat,
+  .chat-focus #chat {
+    min-height: 280px;
+    flex-basis: 54%;
+  }
+  .sb-nav {
+    padding: 0 10px;
+  }
+  .sb {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  #sheetHandle {
+    flex: none;
+  }
+  .og-composer #draft {
+    font-size: 16px;
+  }
+  .tabs > button {
+    font-size: 12px;
+  }
+  .seat-hud {
+    max-width: 220px;
+  }
+  .appbar-r .btn {
+    padding: 0 5px;
+  }
+  .tv-badge {
+    top: 48px;
+  }
+  .stage3d #layerBar {
+    top: 48px;
+    right: 8px;
+    width: max-content;
+  }
+  .sb-nav {
+    flex: none;
+  }
+  .kpi b {
+    font-size: 15px;
+  }
+}
+@media(prefers-reduced-motion: reduce){.cat.busy:after,.jc-steps-dots i{animation:none!important}}

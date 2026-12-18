@@ -1,0 +1,291 @@
+/* Compact two-line toolbar. The same actions move to the popover on narrow previews. */
+:root {
+  --primary: #00a58b;
+  --primary-1: #eef9f6;
+  --primary-2: #afdfd4;
+  --primary-a: #007763;
+  --primary-h: #008977;
+  --ink: #066553;
+}
+#studio {
+  --og-accent: #00a58b;
+  --og-accent-ink: #006d5d;
+  --og-accent-tint: #eff9f6;
+  --og-accent-border: #b8ded5;
+}
+#studio .work #previewBar {
+  height: 40px;
+  gap: 5px;
+  padding: 0 9px 0 14px;
+  border: 0;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+#previewBar > b {
+  min-width: 0;
+  flex: 1;
+  font-size: 12px;
+  line-height: 20px;
+}
+#previewBar .steps {
+  margin: 0 6px 0 auto;
+  flex: 0 0 auto;
+  gap: 3px;
+}
+#previewBar .step {
+  gap: 0;
+}
+#previewBar .step .dot {
+  width: 13px;
+  height: 13px;
+  border: 0;
+  background: #eef0ef;
+  color: #52615f;
+  font-size: 11px;
+}
+#previewBar .step.ok .dot {
+  color: #006858;
+  background: #e5f6f1;
+}
+#previewBar .step.ok .dot svg {
+  color: #006858;
+  width: 11px;
+  height: 11px;
+}
+#previewBar .steps .line {
+  width: 6px;
+  height: 1px;
+}
+#previewBar .clock {
+  background: none;
+  color: #50615f;
+  gap: 2px;
+  border: 0;
+  padding: 0 2px;
+  height: 24px;
+}
+#previewBar .clock .ic {
+  display: none;
+}
+#previewBar #clock {
+  font: 500 11px/1.5 var(--mono);
+  color: inherit;
+}
+#commands:not([popover]),
+#commands:popover-open {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+#commands[popover],
+#summary {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: calc(100vw - 12px);
+  width: max-content;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 7px;
+  box-shadow: 0 7px 26px #10231a18;
+  background: white;
+  color: #26332f;
+}
+#commands[popover]:popover-open,
+#commands[popover] .appbar-r {
+  flex-direction: column;
+  align-items: stretch;
+}
+#commands .appbar-r {
+  width: auto;
+  gap: 2px;
+  flex-wrap: nowrap;
+  margin: 0;
+}
+#commands .btn,
+#commands #share,
+#more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  color: #3f4947;
+  font-size: 11px;
+  line-height: 1.4;
+  flex-flow: row nowrap;
+}
+#commands #btnDemo {
+  color: var(--ink);
+}
+#commands .ic {
+  width: 14px;
+  height: 14px;
+}
+#commands #openChat {
+  display: none;
+}
+#previewBar .og-icon-btn {
+  width: 27px;
+  height: 28px;
+  min-width: 27px;
+}
+#summary .tabs-r {
+  gap: 15px;
+  padding: 3px 6px;
+  border: 0;
+  min-height: 42px;
+}
+#summary .kpi b {
+  color: #283936;
+  font-size: 13px;
+}
+.resultNav {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  padding: 0 8px;
+  gap: 6px;
+}
+.resultNav .summaryToggle {
+  margin-left: auto;
+  padding: 3px 8px;
+  white-space: nowrap;
+  font-size: 11px;
+  color: #50615c;
+  border: 1px solid #e4e8e7;
+  border-radius: 8px;
+  background: white;
+}
+#studio .work .resultNav .tabs {
+  height: 36px;
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  border: 0;
+  align-items: flex-start;
+}
+#studio .work .tabs button {
+  height: 31px;
+  padding: 0 9px;
+  gap: 5px;
+  font-size: 12px;
+}
+#studio .tabs button .dot {
+  display: none;
+}
+#studio .tabs button.on {
+  background: var(--primary-1);
+  color: var(--ink);
+}
+#studio .tabs .ink {
+  bottom: 0;
+  height: 2px;
+}
+#studio .work .btn-primary,
+#studio .work .btn-outline {
+  background: #f5fbf9;
+  color: #076957;
+}
+#studio #seatBar {
+  height: 34px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+#studio #seatBar > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+#studio #seatBar button,
+#seatList {
+  height: 26px;
+}
+#studio .work {
+  background: #f6f7f6;
+}
+#studio .work .kpi:last-child b {
+  color: #006858;
+}
+.og-app .cat {
+  background: #fcfcfb !important;
+  border: 1px solid #eceeeb !important;
+}
+.og-app #chat .thread {
+  gap: 13px;
+}
+#studio #editCard {
+  flex-shrink: 0;
+}
+.source-badges button {
+  color: #006f60;
+  background: #eef8f6;
+}
+.og-app .work .stage3d {
+  margin: 0;
+}
+#studio .work .tab {
+  padding: 8px;
+}
+#studio .work #keys {
+  left: 10px;
+}
+@media (max-width: 1000px) {
+  #studio .work {
+    transition: none;
+    width: 100%;
+  }
+  #studio .work #previewBar {
+    padding: 0 6px 0 10px;
+    gap: 2px;
+  }
+  #previewBar .step,
+  #previewBar .steps .line {
+    display: none;
+  }
+  #previewBar > b {
+    font-size: 12px;
+    max-width: none;
+  }
+  #studio .og-stream-head {
+    border-bottom: 1px solid var(--og-line);
+  }
+  #studio .work .resultNav .tabs button {
+    padding: 0 8px;
+  }
+  #studio .work .resultNav .tabs button .ic {
+    display: none;
+  }
+  #studio .work .resultNav .summaryToggle {
+    padding: 3px 5px;
+  }
+  #studio .work #viewBar {
+    max-width: calc(100% - 80px);
+  }
+  .og-app .og-sidebar {
+    transition-duration: 0.18s;
+  }
+  .og-stream .thread {
+    min-height: 66px;
+  }
+  .work .og-vt-share {
+    font-size: 11px;
+  }
+  #studio:not(.started) #chat {
+    padding-bottom: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work,
+  .og-sidebar {
+    transition: none !important;
+  }
+}

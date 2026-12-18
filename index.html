@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>活动布置方案工作台</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/qingqing.css">
+<link rel="stylesheet" href="css/tone.css">
+<link rel="stylesheet" href="css/studio.css">
+<link rel="stylesheet" href="css/preview.css">
+<link rel="stylesheet" href="css/finish.css">
+<link rel="stylesheet" href="css/pickers.css">
+</head>
+<body>
+<div class="topprogress" id="topProgress" hidden><i></i></div>
+
+<main class="layout shell og-app" id="studio">
+  <aside class="og-sidebar" id="panel" aria-label="侧栏">
+    <div class="og-sb-head"><b class="og-sb-title">蜂鸟创意</b><button class="og-icon-btn" id="collapse" aria-label="收起侧栏"><i data-ic="panel-left"></i></button></div>
+    <div class="og-sb-primary"><button class="og-sb-item" id="fresh"><i data-ic="plus"></i><span>新对话</span></button><button class="og-sb-item" id="history"><i data-ic="folder-open"></i><span>我的方案记录</span><small id="recordCount"></small></button></div>
+    <div class="og-sb-scroll">
+      <details id="templateGroup" class="og-group" open>
+        <summary class="og-sb-section">场地模板<i data-ic="chevron-right"></i></summary>
+        <div class="og-sb-flyout">
+          <div id="templates"></div><div id="customList"></div>
+          <details class="og-group" id="moreTemplates" hidden>
+            <summary class="og-sb-section">更多模板 <span id="moreCount"></span><i data-ic="chevron-right"></i></summary>
+            <div class="og-sb-flyout" id="olderTemplates"></div>
+          </details>
+          <button class="og-sb-item" id="newVenue"><i data-ic="plus"></i>新建模板</button>
+        </div>
+      </details>
+      <details id="recentGroup" class="og-group" open>
+        <summary class="og-sb-section">最近对话<i data-ic="chevron-right"></i></summary>
+        <div class="og-sb-flyout" id="recent"></div>
+      </details>
+    </div>
+    <button class="og-sb-item online" id="host"><img src="mascot/idle.webp" alt=""><span>晴晴 · 在线</span></button>
+    <div id="resizeBar" role="separator" aria-label="调整侧栏宽度" tabindex="0" aria-orientation="vertical"></div>
+  </aside>
+  <div id="scrim" hidden></div>
+  <section class="og-stream" id="stream">
+    <header class="og-stream-head">
+      <button id="menu" class="og-icon-btn" aria-label="场地与记录"><i data-ic="panel-left"></i></button>
+      <b>蜂鸟创意 · 工作室</b>
+      <label class="sw"><input id="speak" type="checkbox"><span class="track"></span>朗读</label>
+      <button class="og-vt-share" id="showPreview">预览方案</button>
+    </header>
+    <div id="chat">
+      <div class="chat-top"><button class="cat" aria-label="向晴晴打招呼"><img src="mascot/idle.webp" alt=""><video muted playsinline preload="none"></video><video muted playsinline preload="none"></video></button><div><b>晴晴</b><div>在线</div></div></div>
+      <section class="welcome"><p>想布置哪个场地？</p><div class="welcome-grid" id="shortcuts"></div></section>
+      <div class="thread og-messages" role="log"></div>
+      <div class="dock og-composer-wrap">
+      <form class="composer og-composer"><div class="prefs">
+        <label title="选择场地"><i data-ic="map-pin"></i><select aria-label="场地" id="venueChoice"><option value="" hidden>选场地</option><option value="hack">黑客松赛场</option><option value="saig">室内开幕式</option><option value="street">老街市集</option><option value="blank">自定义</option></select></label>
+        <label><i data-ic="users"></i><input aria-label="人数" type="number" id="headcount" min="1" max="2000" placeholder="人数"></label>
+        <label class="dateChoice"><i data-ic="timer"></i><span id="dateLabel">选日期</span><input type="date" id="when" aria-label="日期"></label><label><i data-ic="receipt"></i><input aria-label="预算" id="limit" type="number" min="0" max="100000000" placeholder="预算"></label>
+      </div><textarea id="draft" aria-label="向晴晴发送消息" maxlength="600" placeholder="问晴晴：要办什么活动？想怎么布置？" rows="2"></textarea>
+      <div id="voiceFeedback" aria-live="polite"><span id="listening"></span><div id="wave" aria-hidden="true"></div></div>
+      <div class="og-composer-bar"><button class="og-chip" id="editNeeds" type="button">需求单</button>
+        <select id="thinkingMode" aria-label="思考档位"><option value="high">high</option><option value="max">max</option></select>
+        <button type="button" class="og-chip" id="voiceCall" aria-pressed="false" title="自动断句、发送并朗读，可随时打断">语音对话</button>
+        <button type="button" id="importVoice" class="og-icon-btn" aria-label="导入录音对话" title="录音将分句识别并发送给晴晴"><i data-ic="upload"></i></button>
+        <input id="recording" type="file" accept="audio/*" hidden>
+        <button class="mic" type="button" aria-label="语音输入" title="点按或按住录音"><i data-ic="mic"></i></button><button class="send btn btn-primary" aria-label="发送">发送</button>
+        <button id="stopBuild" class="og-chip" type="button" hidden>停止</button>
+      </div></form>
+      <div id="chatState" role="status"></div></div>
+    </div>
+    <button id="editCard" hidden><i data-ic="file-text"></i><span id="editSummary"></span><i data-ic="chevron-right"></i></button>
+    <dialog id="needsDrawer" class="modal" aria-label="活动需求单"><div class="mbox panel">
+      <div class="mhead"><h3>活动需求单</h3><button class="btn btn-icon" aria-label="关闭" data-close><i data-ic="x"></i></button></div>
+      <div class="panel-scroll">
+      <details class="sec">
+        <summary class="sec-h">客户需求原话</summary>
+        <div class="samples">
+          <span class="muted xs">载入示例</span>
+          <button class="btn btn-sm btn-secondary" data-sample="hack">黑客松赛场</button>
+          <button class="btn btn-sm btn-secondary" data-sample="saig">SAIG 开幕式 · 室内</button>
+          <button class="btn btn-sm btn-secondary" data-sample="street">老街市集 · 户外</button>
+        </div>
+        <textarea id="needsText" class="input" rows="3" aria-label="客户需求原话" placeholder="输入活动名、时间、人数与预算"></textarea>
+        <div class="row between mt8">
+          <span id="parseInfo" class="muted xs"></span>
+          <button id="btnParse" class="btn btn-sm btn-outline">解析需求</button>
+        </div>
+      </details>
+      <details id="needsBox" class="sec" open>
+          <summary class="sec-h">整理后的需求</summary>
+          <div id="needsForm" class="form2"></div>
+        </details>
+
+      <details class="sec" id="venueFields">
+        <summary class="sec-h">场地照片与平面图</summary>
+        <div class="form2">
+          <label class="span2">场地预设<select id="venuePreset" class="input"><option value="hack">SAIG 黑客松赛场（实景建模）</option><option value="saig">SAIG 比赛主厅（室内）</option><option value="street">黎黄陂路老街广场（户外）</option><option value="blank">空白场地（自己填）</option></select></label>
+          <label class="span2">场地名称<input id="vName" class="input"></label>
+          <label>宽 W（米）<input id="vW" class="input" type="number" step="0.1"></label>
+          <label>进深 D（米）<input id="vD" class="input" type="number" step="0.1"></label>
+          <label>净高 H（米）<input id="vH" class="input" type="number" step="0.1"></label>
+          <label class="check"><input id="vOutdoor" type="checkbox"><span>户外场地</span></label>
+        </div>
+        <details class="fold"><summary><i data-ic="chevron-down" data-size="14"></i>门和出口</summary><div id="doorsTbl" class="minitbl"></div><button class="btn btn-sm btn-text" id="addDoor"><i data-ic="plus" data-size="14"></i>加一个门</button></details>
+        <details class="fold"><summary><i data-ic="chevron-down" data-size="14"></i>柱子、树和禁放区</summary><div id="colsTbl" class="minitbl"></div><button class="btn btn-sm btn-text" id="addCol"><i data-ic="plus" data-size="14"></i>柱子或树</button><div id="clearTbl" class="minitbl"></div><button class="btn btn-sm btn-text" id="addClear"><i data-ic="plus" data-size="14"></i>禁放区（消防通道等）</button></details>
+        <details class="fold"><summary><i data-ic="chevron-down" data-size="14"></i>客户平面图（垫底对位）</summary>
+          <p class="muted xs">上传图纸后按场地宽 W、进深 D 拉伸，垫在点位图下面，方便逐个核对点位。</p>
+          <label class="upload"><i data-ic="upload"></i><span>选择图纸图片</span><input type="file" id="fileUnderlay" accept="image/*" hidden></label>
+          <button type="button" class="thumb" id="underlayZoom" hidden><img alt="放大平面图"></button>
+          <div class="row gap8 mt8"><span class="muted xs nowrap">不透明度</span><input id="ulOpacity" class="range" type="range" min="0.1" max="0.9" step="0.05" value="0.45"><button class="btn btn-sm btn-text" id="ulClear">移除底图</button></div>
+        </details>
+        <details class="fold"><summary><i data-ic="chevron-down" data-size="14"></i>现场照片</summary>
+          <p class="muted xs">照片会放进方案文档的“场地分析”，仅用于沟通。含人物的照片请先打码或不用。</p>
+          <label class="upload"><i data-ic="image"></i><span>选择现场照片</span><input type="file" id="filePhotos" accept="image/*" multiple hidden></label>
+          <div id="photoList" class="thumbs"></div>
+        </details>
+      </details>
+
+      <details class="sec" open>
+        <summary class="sec-h">预算与风格</summary><div id="budgetForm" class="form2"></div>
+        <div class="pricecard"><b id="priceCount"></b><button class="btn btn-text" id="btnPrices">查看和修改</button><span id="priceInfo" hidden></span></div>
+      </details>
+    </div>
+    <div class="panel-foot">
+      <output id="drawerError" role="status"></output>
+      <button id="saveVenue" class="btn btn-text">存为模板</button>
+      <button id="btnGenerate" class="btn btn-outline"><span class="spin" aria-hidden="true"></span><span class="txt">生成方案</span></button>
+    </div>
+    </div></dialog>
+  </section>
+  <section class="work" aria-label="方案预览">
+    <header id="previewBar">
+      <button id="previewGrip" aria-label="收起预览" title="向上滑动或点按收起"></button>
+      <b>现场预览</b>
+  <div class="steps" id="timer" aria-label="四样成果进度">
+    <div class="step" data-k="plan"><span class="dot"><b>1</b><i data-ic="check" data-size="12"></i></span><span class="lab">点位图</span><span class="t"></span></div>
+    <span class="line"></span>
+    <div class="step" data-k="render"><span class="dot"><b>2</b><i data-ic="check" data-size="12"></i></span><span class="lab">效果图</span><span class="t"></span></div>
+    <span class="line"></span>
+    <div class="step" data-k="mat"><span class="dot"><b>3</b><i data-ic="check" data-size="12"></i></span><span class="lab">物料清单</span><span class="t"></span></div>
+    <span class="line"></span>
+    <div class="step" data-k="quote"><span class="dot"><b>4</b><i data-ic="check" data-size="12"></i></span><span class="lab">报价单</span><span class="t"></span></div>
+    <div class="clock" id="clockBox"><i data-ic="timer" data-size="14"></i><span id="clock">00:00</span><small id="clockLabel">未开始接单</small></div>
+  </div>
+      <button id="more" class="og-vt-share" popovertarget="commands">更多</button>
+      <div id="commands" popover>
+  <div class="appbar-r">
+    <label class="btn btn-text" title="打开保存过的项目文件"><i data-ic="folder-open"></i>打开<input type="file" id="fileProject" accept=".json" hidden></label>
+    <button id="btnSave" class="btn btn-text" title="把整个项目存成一个文件"><i data-ic="save"></i>保存</button>
+    <button id="openChat" class="btn btn-outline"><i data-ic="pen-line"></i>方案助手</button>
+  </div>
+      <button id="share" class="og-vt-share">分享</button>
+      </div>
+      <button id="full" class="og-icon-btn" aria-label="全屏"><i data-ic="maximize"></i></button><button id="btnPreviewFloorplan" class="og-vt-share" title="打开当前场地平面图编辑器">平面图</button><button id="hidePreview" class="og-icon-btn" aria-label="关闭预览"><i data-ic="x"></i></button>
+    </header>
+    <div class="resultNav">
+    <nav class="tabs" id="tabs" role="tablist">
+      <button data-tab="t3d" class="on" role="tab"><i data-ic="box"></i>3D 现场</button>
+      <button data-tab="tplan" role="tab"><i data-ic="map-pin"></i>点位图</button>
+      <button data-tab="trender" role="tab"><i data-ic="image"></i>效果图</button>
+      <button data-tab="tmat" role="tab"><i data-ic="list"></i>物料清单</button>
+      <button data-tab="tquote" role="tab"><i data-ic="receipt"></i>报价单</button>
+      <button data-tab="tdoc" role="tab"><i data-ic="file-text"></i>方案文档</button>
+      <span class="ink" id="tabInk"></span>
+    </nav><button class="summaryToggle" popovertarget="summary" aria-label="查看方案统计">概况</button></div>
+    <div id="summary" popover>
+    <span class="crumb" id="projName">未命名方案</span>
+      <div class="tabs-r" id="kpis"></div>
+    </div>
+
+    <div class="tab on" id="t3d">
+      <div class="stage3d" id="stage3d">
+        <div id="view3d"></div>
+        <div id="demoStatus" role="status" hidden></div>
+        <div id="sceneTools">
+          <button data-pane="viewBar" aria-expanded="false"><i data-ic="rotate-3d"></i><span id="viewName">鸟瞰</span></button>
+          <button data-pane="seatOptions" id="pickSeat" aria-expanded="false"><i data-ic="armchair"></i>座位</button>
+          <button data-pane="layerBar" id="layers" aria-expanded="false"><i data-ic="layers"></i>图层</button>
+          <button data-pane="outputMenu" aria-expanded="false"><i data-ic="download"></i>导出</button>
+        </div>
+        <div id="seatOptions" class="toolPane" hidden><div id="seatBar" hidden><span id="seatCount"></span><select id="seatList" aria-label="选座"></select><button class="btn btn-sm btn-secondary" id="guest">嘉宾席</button><button class="btn btn-sm btn-secondary" id="media">媒体机位</button><button class="btn btn-sm btn-outline" id="walk">进场漫游</button><span id="legend" hidden>青 · 好　黄 · 一般　红 · 遮挡</span></div></div>
+        <div id="viewBar" class="toolPane" hidden>
+          <div class="seg-group" aria-label="视角">
+            <button class="seg on" data-view="bird" title="快捷键 1">鸟瞰</button><button class="seg" data-view="audience" title="快捷键 2">观众席</button><button class="seg" data-view="entrance" title="快捷键 3">入口</button><button class="seg" data-view="stage" title="快捷键 4">舞台视角</button><button class="seg" data-view="top" title="快捷键 5">俯视</button>
+          </div>
+        </div>
+        <div id="layerBar" class="toolPane" hidden>
+          <label class="sw"><input type="checkbox" data-state="heat"><span class="track"></span>座位视野热力图</label>
+          <label class="sw"><input type="checkbox" data-state="flow"><span class="track"></span>入场动线</label>
+          <label class="sw"><input type="checkbox" data-state="crowd" checked><span class="track"></span>人群</label>
+          <label class="sw"><input type="checkbox" data-state="labels"><span class="track"></span>点位编号</label>
+          <label class="sw"><input type="checkbox" data-state="night"><span class="track"></span>夜景灯光</label>
+          <label class="sw"><input type="checkbox" data-state="rotate"><span class="track"></span>环绕展示</label>
+        <details id="keys"><summary>键位提示</summary>WASD 移动 · Q / E 降升 · 空格上升<br>Shift 加速 / 单按下降 · 拖动转向 · Esc 退出</details>
+        </div>
+        <div id="seatHud" class="seat-hud" role="status" hidden></div>
+        <div id="outputMenu" class="toolPane" hidden>
+          <button class="btn btn-sm btn-white" id="btnReplay"><i data-ic="rotate-ccw" data-size="14"></i>重播搭建</button>
+          <button class="btn btn-sm btn-outline" id="btnShot"><i data-ic="camera" data-size="14"></i>存为效果图</button>
+        </div>
+        <div class="inspect" id="inspect3d" hidden></div>
+        <div class="empty" id="empty3d">
+          <svg width="130" height="64" viewBox="0 0 130 64" fill="none" stroke="#92a9a7" aria-hidden="true"><path d="M5 32L65 5L125 32L65 59Z M38 18L96 46M30 43L87 15M5 32V23L65 0L125 23V32"/></svg>
+          <h4>输入活动需求开始布置</h4>
+          <button class="btn btn-outline" id="btnOpenNeeds"><i data-ic="file-text" data-size="14"></i>填写需求单</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="tab" id="tplan">
+      <div class="toolbar">
+        <span class="muted xs">拖拽调位（点单张小桌可单独挪/删）</span><span class="grow"></span>
+        <select id="addKind" class="input input-sm w160"><option value="">+ 添加物料…</option></select>
+        <button class="btn btn-sm btn-secondary" id="btnFloorplan" title="打开独立平面图窗口编辑墙、门、柱网或导入图纸"><i data-ic="map-pin" data-size="14"></i>平面图</button>
+        <button class="btn btn-sm btn-secondary" id="btnAutoLayout" title="按需求重新自动布点（会覆盖手动调整）"><i data-ic="refresh-cw" data-size="14"></i>重新布点</button>
+        <span class="tb-div"></span>
+        <button class="btn btn-sm btn-text" id="dlPlanSvg"><i data-ic="download" data-size="14"></i>SVG</button><button class="btn btn-sm btn-text" id="dlPlanPng"><i data-ic="download" data-size="14"></i>PNG</button>
+      </div>
+      <div class="planwrap"><div id="planBox" class="planbox card"></div><div class="card inspect-side" id="inspectPlan"></div></div>
+      <div id="checksBox" class="checks"></div>
+    </div>
+
+    <div class="tab" id="trender">
+      <div class="toolbar"><span class="grow"></span><button class="btn btn-sm btn-secondary" id="dlAllRenders"><i data-ic="download" data-size="14"></i>全部下载 PNG</button></div>
+      <div id="renderGrid" class="rgrid"></div>
+    </div>
+
+    <div class="tab" id="tmat">
+      <div class="toolbar"><span class="muted xs" id="matInfo"></span><span class="grow"></span><button class="btn btn-sm btn-secondary" id="dlMatXlsx"><i data-ic="file-spreadsheet" data-size="14"></i>导出 Excel</button><button class="btn btn-sm btn-text" id="dlMatCsv"><i data-ic="download" data-size="14"></i>CSV</button></div>
+      <div id="matBox" class="tblbox card"></div>
+    </div>
+
+    <div class="tab" id="tquote">
+      <div class="toolbar">
+        <label class="inl">管理费<input id="rateMgmt" type="number" step="0.5" class="input input-sm w72"><span class="muted">%</span></label>
+        <label class="inl">税率<input id="rateTax" type="number" step="0.5" class="input input-sm w72"><span class="muted">%</span></label>
+        <label class="inl">有效期<input id="validDays" type="number" class="input input-sm w72"><span class="muted">天</span></label>
+        <span class="grow"></span><button class="btn btn-sm btn-outline" id="dlQuoteXlsx" title="报价、清单、点位、价格表"><i data-ic="file-spreadsheet" data-size="14"></i>导出 Excel</button>
+      </div>
+      <div id="quoteSum" class="sumrow"></div>
+      <div id="quoteBox" class="tblbox card"></div>
+    </div>
+
+    <div class="tab" id="tdoc">
+      <div class="toolbar"><span class="muted xs">可点文字编辑</span><span class="grow"></span><button class="btn btn-sm btn-secondary" id="dlDoc"><i data-ic="download"></i>下载 HTML</button><button class="btn btn-sm btn-outline" id="btnPrint"><i data-ic="printer"></i>打印或存 PDF</button></div>
+      <iframe id="docFrame" class="doc card" title="方案文档"></iframe>
+    </div>
+  </section>
+</main>
+<dialog id="records" class="modal"><div class="mbox"><div class="mhead"><h3>我的方案记录</h3><button data-close class="btn btn-text">关闭</button></div><div id="historyList" class="mbody"></div></div></dialog>
+
+<dialog id="mPrices" class="modal" aria-labelledby="mPricesT"><div class="mbox wide">
+  <div class="mhead"><h3 id="mPricesT">价格表<span class="muted xs">示例价格，可改、可导入</span></h3><button class="btn btn-icon" data-close aria-label="关闭"><i data-ic="x"></i></button></div>
+  <div class="mbody">
+    <p class="muted xs">修改单价即时重算报价。</p>
+    <div class="row gap8 mb8"><button class="btn btn-sm btn-secondary" id="addPrice"><i data-ic="plus" data-size="14"></i>加一行</button><label class="btn btn-sm btn-secondary"><i data-ic="upload" data-size="14"></i>导入 Excel 或 CSV<input type="file" id="filePrices" accept=".xlsx,.xls,.csv" hidden></label><button class="btn btn-sm btn-text" id="dlPrices"><i data-ic="download" data-size="14"></i>导出 Excel</button><span class="grow"></span><button class="btn btn-sm btn-text" id="resetPrices">恢复示例价格</button></div>
+    <div id="priceTbl" class="tblbox tall"></div>
+  </div>
+</div></dialog>
+<dialog id="photoZoom" class="modal"><div class="mbox wide"><div class="mhead"><h3>场地参考</h3><button class="btn btn-text" data-close>关闭</button></div><img alt="场地参考图"></div></dialog>
+<dialog class="modal" id="venueAction" aria-label="场地模板"><form class="mbox" id="venueActionForm"><div class="mhead"><h3 id="actionTitle"></h3><button type="button" class="btn btn-icon" data-close aria-label="关闭"><i data-ic="x"></i></button></div><div class="mbody"><label>模板名称<input id="customName" maxlength="32" class="input" required></label><output id="saveError"></output></div><div class="mfoot"><button type="button" class="btn btn-text" data-close>取消</button><button id="actionConfirm" class="btn btn-outline">保存</button></div></form></dialog>
+<dialog class="modal ts-modal" id="templateStudio" aria-label="模板与平面图工作台"><div class="mbox ts-box">
+  <div class="mhead ts-head">
+    <h3 id="tsTitle">模板与平面图工作台</h3>
+    <div class="ts-head-acts">
+      <button type="button" class="btn btn-sm btn-outline ts-btn" id="tsImportBtn"><i data-ic="upload" data-size="14"></i><span>导入平面图</span></button>
+      <input type="file" id="tsImportFile" accept="image/*" hidden>
+      <button type="button" class="btn btn-sm btn-secondary ts-btn" id="tsSampleBtn" popovertarget="tsSampleMenu"><i data-ic="image" data-size="14"></i><span>用示例图纸</span></button>
+      <div id="tsSampleMenu" class="ts-menu" popover>
+        <button type="button" class="ts-menu-item" data-sample-fp="/samples/floorplans/01-jiangan-hall-b-cad.png" data-sample-name="江岸会展中心 B 厅"><b>江岸会展中心 B 厅（默认）</b><small>40×30m · 4×3 柱网 · 建筑 CAD</small></button>
+        <button type="button" class="ts-menu-item" data-sample-fp="/samples/floorplans/02-banquet-hall-cad.png" data-sample-name="江城国际宴会厅 A 厅"><b>江城国际宴会厅 A 厅</b><small>28×22m · 6 柱 · 宴会厅 CAD</small></button>
+        <button type="button" class="ts-menu-item" data-sample-fp="/samples/floorplans/03-handdrawn-salon-sketch.png" data-sample-name="东湖路社区沙龙厅"><b>东湖路社区沙龙厅</b><small>18×14m · 4 柱 · 手绘草图风</small></button>
+      </div>
+      <button type="button" class="btn btn-sm btn-secondary ts-btn" id="tsAnalyzeBtn"><i data-ic="layers" data-size="14"></i><span>AI 识别图纸</span></button>
+      <button type="button" class="btn btn-sm btn-text ts-btn ts-secondary-act" id="tsExportSvg"><i data-ic="download" data-size="14"></i><span>导出 SVG</span></button>
+      <button type="button" class="btn btn-sm btn-text ts-btn ts-more-btn" id="tsMoreBtn" popovertarget="tsMoreMenu"><span>更多</span></button>
+      <div id="tsMoreMenu" class="ts-menu" popover>
+        <button type="button" class="ts-menu-item" id="tsExportSvgMore"><b>导出平面图 SVG</b><small>下载当前可编辑矢量平面图</small></button>
+      </div>
+      <button type="button" class="btn btn-icon" data-close aria-label="关闭"><i data-ic="x"></i></button>
+    </div>
+  </div>
+  <div class="ts-body">
+    <div class="ts-canvas-pane">
+      <div class="ts-cadbar">
+        <button type="button" class="btn btn-sm btn-secondary ts-btn" id="tsAddCol"><i data-ic="plus" data-size="13"></i><span>柱子</span></button>
+        <div class="ts-gridgen"><span>柱网</span><input id="tsGridC" type="number" min="1" max="8" value="4" aria-label="柱列数"><em>×</em><input id="tsGridR" type="number" min="1" max="8" value="3" aria-label="柱排数"><button type="button" class="btn btn-sm btn-text ts-btn" id="tsGenGrid">生成</button></div>
+        <button type="button" class="btn btn-sm btn-secondary ts-btn" id="tsAddDoor"><i data-ic="plus" data-size="13"></i><span>门/出口</span></button>
+        <button type="button" class="btn btn-sm btn-secondary ts-btn" id="tsAddClear"><i data-ic="plus" data-size="13"></i><span>禁放区</span></button>
+        <label class="ts-chk"><input type="checkbox" id="tsShowLayout"><span>叠加点位</span></label>
+      </div>
+      <div id="tsBusyBanner" class="ts-busy-pill" hidden>正在用 AI 识别平面图尺寸、门洞与柱网…</div>
+      <div id="tsCanvas" class="ts-canvas"></div>
+      <div class="ts-op" id="tsOpacityWrap" hidden><span>底图透明度</span><input id="tsOpacity" type="range" min="0.1" max="0.9" step="0.05" value="0.45"><button type="button" class="btn btn-sm btn-text ts-btn" id="tsClearUnderlay">清除</button></div>
+    </div>
+    <div class="ts-side-pane">
+      <div class="ts-sec">
+        <div class="ts-sec-t">场地尺寸</div>
+        <div class="form2">
+          <label class="span2">模板名称<input id="tsName" class="input" maxlength="32"></label>
+          <label>宽 W（米）<input id="tsW" class="input" type="number" step="0.1" min="3" max="150"></label>
+          <label>进深 D（米）<input id="tsD" class="input" type="number" step="0.1" min="3" max="150"></label>
+          <label>净高 H（米）<input id="tsH" class="input" type="number" step="0.1" min="0" max="50"></label>
+          <label class="check"><input id="tsOutdoor" type="checkbox"><span>户外场地</span></label>
+        </div>
+      </div>
+      <div class="ts-sec">
+        <div class="ts-sec-t">默认布置</div>
+        <div class="form2">
+          <label>人数<input id="tsGuests" class="input" type="number" min="1" max="2000"></label>
+          <label>观众形式<select id="tsSeating" class="input"><option value="classroom">一人一桌课桌式</option><option value="team">6人协作桌</option><option value="theater">剧院式</option><option value="banquet">宴会圆桌</option><option value="standing">站立观演</option></select></label>
+          <label>主题风格<select id="tsTheme" class="input"></select></label>
+          <label>预算（元）<input id="tsBudget" class="input" type="number" min="0" step="1000"></label>
+        </div>
+      </div>
+      <details class="ts-fold" open><summary>出入口</summary><div id="tsDoorsTbl" class="minitbl"></div></details>
+      <details class="ts-fold" open><summary>结构柱与树</summary><div id="tsColsTbl" class="minitbl"></div></details>
+      <details class="ts-fold"><summary>禁放区与消防通道</summary><div id="tsClearsTbl" class="minitbl"></div></details>
+      <details class="ts-fold"><summary>现场照片</summary><label class="upload"><i data-ic="image"></i><span>上传现场照片</span><input type="file" id="tsPhotoFile" accept="image/*" multiple hidden></label><div id="tsPhotos" class="thumbs"></div></details>
+    </div>
+  </div>
+  <div class="mfoot ts-foot">
+    <output id="tsStatus" role="status"></output>
+    <div class="ts-foot-acts">
+      <button type="button" class="btn btn-text" data-close>关闭</button>
+      <button type="button" class="btn btn-secondary" id="tsSaveOnly">保存模板</button>
+      <button type="button" class="btn btn-outline" id="tsSaveGen">保存并生成方案</button>
+    </div>
+  </div>
+</div></dialog>
+<div class="toasts" id="toast" aria-live="polite"></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="vendor/RoomEnvironment.js"></script>
+<script src="vendor/isomer.min.js"></script>
+<script src="vendor/nzh.cn.min.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/pickers.js"></script>
+<script src="js/engine-core.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/decor.js"></script>
+<script src="js/reference.js"></script>
+<script src="js/sight.js"></script>
+<script src="js/review.js"></script>
+<script src="js/hall.js"></script>
+<script src="js/assistant.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/listen.js"></script>
+<script src="vendor/motion.js"></script>
+<script src="js/qingqing.js"></script>
+<script src="js/venues.js"></script>
+<script src="js/template-studio.js"></script>
+<script src="js/studio.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/walk.js"></script>
+<script src="js/engine-draw.js"></script>
+<script src="js/proposal.js"></script>
+<script src="js/three-view.js"></script>
+<script src="js/seat3d.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

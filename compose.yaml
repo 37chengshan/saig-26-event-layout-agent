@@ -1,0 +1,26 @@
+name: saig-event
+services:
+  event:
+    build: .
+    container_name: saig-event
+    restart: unless-stopped
+    read_only: true
+    mem_limit: 192m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://amr-link.open-design.ai}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      OPENDESIGN_API_KEY: ${OPENDESIGN_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-v4.1-flash-eco}
+      EVENT_MAX_CALLS: 1500
+    networks: [existing]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3054/api/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 30s
+      start_period: 2s
+      timeout: 4s
+networks:
+  existing:
+    external: true
+    name: deploy_default
