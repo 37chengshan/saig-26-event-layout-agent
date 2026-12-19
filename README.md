@@ -1,8 +1,16 @@
+<img src="docs/icon.svg" width="56" alt="">
+
 # 活动布置方案智能体（#26 · 江岸区蜂鸟创意）
 
 输入场地照片、平面图与活动需求，通过真实大模型规划与参数化空间引擎，在 1 分钟内输出 **3D 实景预览、毫米级 2D 点位图、带「示意」标识的多角度效果图、物料清单与按价格表核验的报价单**，设计师微调即可交付客户。
 
-> 线上体验地址：https://event.citygenius.top ｜ 健康检查：`GET /api/health`
+[在线体验](https://layout.citygenius.top/) · [数命平台总站](https://hub.citygenius.top/) · [架构图](docs/architecture.png)
+
+## 多人同时访问
+
+方案记录保存在当前浏览器中。多人可在各自设备上同时体验，同一浏览器的多个标签页会共用记录，请避免同时编辑同一方案。
+
+## 操作预览
 
 ![主界面 3D 现场](docs/02-hack-3d-bird.png)
 ![毫米级 2D 点位图](docs/04-hack-2d-plan.png)
